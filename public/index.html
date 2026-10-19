@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Rechnung viewer: read and check XRechnung and ZUGFeRD files</title>
+<meta name="description" content="Open an XRechnung or ZUGFeRD / Factur-X file and see it as a readable invoice, with a plain-language check. Free, no signup, nothing is uploaded.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css?v=2">
+</head>
+<body>
+<nav id="strip" class="strip" aria-label="Site" hidden></nav>
+
+<header class="head wrap">
+  <div class="head__row">
+    <p class="prompt"><span class="ps">$</span> <span data-i18n="brand">e-rechnung</span> <span class="dim">--view --check</span></p>
+    <div class="lang" role="group" aria-label="Language" id="langGroup">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+  </div>
+  <h1 data-i18n="h1">Read and check an e-invoice</h1>
+  <p class="sub" data-i18n="sub"></p>
+</header>
+
+<main class="wrap">
+  <section id="pick" class="pick" aria-labelledby="dropText">
+    <div id="drop" class="drop">
+      <input type="file" id="file" accept=".xml,.pdf,application/xml,text/xml,application/pdf" hidden>
+      <svg class="drop__ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 0h5.5L14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm5 1v3.5A1.5 1.5 0 0 0 10.5 6H13v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5Zm1 .7V4.5a.5.5 0 0 0 .5.5h2.8L10 1.7ZM4.5 8h7v1h-7V8Zm0 2h7v1h-7v-1Zm0 2h4v1h-4v-1Z"/></svg>
+      <p class="drop__text" id="dropText" data-i18n="drop">Drop an XML or PDF file here</p>
+      <button type="button" class="btn btn--amber" id="chooseBtn" data-i18n="choose">Choose file</button>
+      <p class="drop__hint dim" data-i18n="accepted"></p>
+    </div>
+    <div class="samples">
+      <span class="dim" data-i18n="samples">Try a sample:</span>
+      <button type="button" class="btn btn--ghost btn--sm" data-sample="cii" data-i18n="sample_cii">XRechnung (CII)</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-sample="ubl" data-i18n="sample_ubl">XRechnung (UBL)</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-sample="pdf" data-i18n="sample_pdf">ZUGFeRD PDF with mistakes</button>
+    </div>
+    <p class="privacy"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c-.69 0-1.84.27-2.92.56C3.97.86 2.85 1.21 2.19 1.43a1.4 1.4 0 0 0-.95 1.12C.67 6.87 2 10.04 3.6 12.12a11.4 11.4 0 0 0 2.42 2.32c.37.26.7.46.97.59.26.12.54.22.81.22s.55-.1.81-.22c.28-.13.6-.33.97-.6a11.4 11.4 0 0 0 2.42-2.31c1.6-2.08 2.93-5.25 2.36-9.57a1.4 1.4 0 0 0-.95-1.12C12.75 1.21 11.63.86 10.92.56 9.84.27 8.69 0 8 0Zm2.15 5.65a.5.5 0 0 1 .7.7l-3 3a.5.5 0 0 1-.7 0l-1.5-1.5a.5.5 0 1 1 .7-.7L7.5 8.29l2.65-2.64Z"/></svg> <span data-i18n="privacy"></span></p>
+  </section>
+
+  <div id="msg" class="msg" role="alert" hidden></div>
+
+  <section id="result" class="result" hidden aria-live="polite">
+    <div class="bar">
+      <div class="bar__file">
+        <p class="bar__name" id="fileName"></p>
+        <p class="bar__chips" id="chips"></p>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <div class="bar__actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="printBtn" data-i18n="print">Print readable copy</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="anotherBtn" data-i18n="another">Open another file</button>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="sheet" id="sheet"></article>
+      <aside class="findings" id="findings" aria-labelledby="checkHead"></aside>
+    </div>
+    <details class="xml" id="xmlBox"><summary data-i18n="showXml">Show XML</summary><pre id="xmlPre"></pre></details>
+    <p class="upsell" id="upsell" hidden><a id="upsellLink" href="#" data-i18n="upsell"></a></p>
+    <p class="notify" id="notify" hidden><a id="notifyLink" href="#" data-i18n="notify"></a></p>
+  </section>
+
+  <section class="facts">
+    <div>
+      <h2 class="h2" data-i18n="factsHead">$ cat e-rechnung.txt</h2>
+      <ul class="list">
+        <li data-i18n="f1"></li><li data-i18n="f2"></li><li data-i18n="f3"></li><li data-i18n="f4"></li><li data-i18n="f5"></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="h2" data-i18n="whatHead">$ what-is-checked</h2>
+      <ul class="list">
+        <li data-i18n="w1"></li><li data-i18n="w2"></li><li data-i18n="w3"></li>
+      </ul>
+      <p class="dim small"><span data-i18n="honest1"></span><a href="https://github.com/itplr-kosit/validator" rel="noopener" data-i18n="honestLink">official KoSIT validator</a><span data-i18n="honest2">.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p class="dim small"><span data-i18n="madeBy"></span> <span data-i18n="notAdvice"></span> <a id="homeLink" href="https://hmsk.life/tools/e-rechnung/">hmsk.life/tools/e-rechnung</a></p>
+</footer>
+
+<script src="config.js"></script>
+<script src="js/xml.js"></script>
+<script src="js/codes.js"></script>
+<script src="js/parse.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

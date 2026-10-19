@@ -1,0 +1,11 @@
+{
+  "name": "hmsk-e-rechnung",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read and check XRechnung and ZUGFeRD e-invoices in the browser.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/",
+    "samples": "node tools/build-samples.js"
+  }
+}
