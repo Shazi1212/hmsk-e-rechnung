@@ -100,7 +100,7 @@
   }
 
   // ---------------------------------------------------------------- loading
-  async function readBytes(name, bytes) {
+  async function readBytes(name, bytes, scroll) {
     state.error = null;
     showMsg(null);
     const head = new TextDecoder('latin1').decode(bytes.subarray(0, 1024));
@@ -126,12 +126,12 @@
     $('#pick').classList.add('is-compact');
     const res = $('#result');
     res.hidden = false;
-    res.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (scroll !== false) res.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
-  async function handleFile(name, bytesPromise) {
+  async function handleFile(name, bytesPromise, scroll) {
     showMsg({ info: true, title: T('reading', { name }), text: '' });
     try {
-      await readBytes(name, await bytesPromise);
+      await readBytes(name, await bytesPromise, scroll);
     } catch (err) {
       state.error = { name, err };
       showError(name, err);
@@ -159,9 +159,9 @@
     for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     return u8;
   }
-  function loadSample(id) {
+  function loadSample(id, scroll) {
     const s = (ER.samples || []).find(x => x.id === id);
-    if (s) handleFile(s.file, Promise.resolve(fromBase64(s.b64)));
+    if (s) handleFile(s.file, Promise.resolve(fromBase64(s.b64)), scroll);
   }
   const fileBytes = f => f.arrayBuffer().then(b => new Uint8Array(b));
 
@@ -421,7 +421,7 @@
     });
 
     const sample = new URLSearchParams(location.search).get('sample');
-    if (sample) loadSample(sample);
+    if (sample) loadSample(sample, false); // linked sample: keep the page top in view
   }
 
   init();
