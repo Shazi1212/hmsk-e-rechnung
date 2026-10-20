@@ -80,7 +80,7 @@
     $('#langGroup').setAttribute('aria-label', T('lang'));
     $('#homeLink').href = 'https://hmsk.life' + (lang === 'de' ? '/de/tools/e-rechnung/' : '/tools/e-rechnung/');
     $('#upsellLink').href = CFG.site + (lang === 'de' ? '/de/tools/invoice/' : '/tools/invoice/');
-    $('#notifyLink').href = CFG.site + (lang === 'de' ? '/de/?topic=e-rechnung#contact' : '/?topic=e-rechnung#contact');
+    $('#notifyLink').href = CFG.site + (lang === 'de' ? '/de/newsletter/?topic=e-rechnung' : '/subscribe/?topic=e-rechnung');
     renderStrip();
     if (remember) {
       store.set('erechnung.lang', lang);
