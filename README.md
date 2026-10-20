@@ -44,7 +44,7 @@ Samples live in `public/samples/`. After changing them run `node tools/build-sam
 | `public/js/codes.js` | Code lists with names: document types, units, VAT categories, payment means |
 | `public/js/app.js` | User interface |
 
-Fonts: Geist and Martian Mono, both under the SIL Open Font License.
+Fonts: Newsreader and Public Sans (SIL Open Font License), self-hosted in `public/fonts/`; the shared hmsk.life look is in `public/letterpress.css`.
 
 ## License
 
