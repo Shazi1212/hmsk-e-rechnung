@@ -80,7 +80,7 @@
     $('#langGroup').setAttribute('aria-label', T('lang'));
     $('#homeLink').href = 'https://hmsk.life' + (lang === 'de' ? '/de/tools/e-rechnung/' : '/tools/e-rechnung/');
     $('#upsellLink').href = CFG.site + (lang === 'de' ? '/de/tools/invoice/' : '/tools/invoice/');
-    $('#notifyLink').href = CFG.site + (lang === 'de' ? '/de/newsletter/?topic=e-rechnung' : '/subscribe/?topic=e-rechnung');
+    if (!$('#notify').hidden) renderNotify();
     renderStrip();
     if (remember) {
       store.set('erechnung.lang', lang);
@@ -90,6 +90,15 @@
     }
     if (state.model) renderResult();
     if (state.error) showError(state.error.name, state.error.err);
+  }
+  // Second use: one email when the full KoSIT check arrives. Only the email address is sent; the invoice stays here.
+  function renderNotify() {
+    const lang = state.lang;
+    HMSKMoment.render($('#notify'), {
+      lang, action: CFG.site + '/email/subscribe.php', privacy: CFG.site + (lang === 'de' ? '/datenschutz/' : '/privacy/') + '#newsletter',
+      source: '/apps/e-rechnung/', topic: 'e-rechnung-kosit', topicName: T('notifyTopic'), consent: 'topic',
+      title: T('notify'), intro: T('notifyD'),
+    });
   }
   function renderStrip() {
     const nav = $('#strip');
@@ -122,7 +131,8 @@
     const uses = (+store.get('erechnung.uses') || 0) + 1;
     store.set('erechnung.uses', String(uses));
     $('#upsell').hidden = false;
-    $('#notify').hidden = uses < 2;
+    $('#notify').hidden = uses < 2 || !window.HMSKMoment;
+    if (!$('#notify').hidden) renderNotify();
     $('#pick').classList.add('is-compact');
     const res = $('#result');
     res.hidden = false;

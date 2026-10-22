@@ -146,9 +146,8 @@ table.t tr.sub td { border-bottom-style: dashed; color: var(--ink-2); font-size:
 .xml summary:hover { color: var(--accent-hover); }
 .xml pre { margin: var(--sm) 0 0; max-height: 480px; overflow: auto; background: var(--card); border: 1px solid var(--rule-strong); border-radius: var(--radius);
   padding: var(--md); font: 400 12px/1.5 var(--code); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
-.upsell, .notify { margin: var(--md) 0 0; font: 500 15px/1.5 var(--sans); }
-.notify { margin-top: var(--xs); font-size: 14px; font-weight: 400; }
-.notify a { color: var(--ink-2); }
+.upsell { margin: var(--md) 0 0; font: 500 15px/1.5 var(--sans); }
+.notify { margin-top: var(--xs); } /* the form inside is styled by email-moment.js */
 
 /* facts */
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--lg); padding: var(--lg) 0; border-top: 1px solid var(--ink); margin-top: var(--xl); }

@@ -129,6 +129,8 @@
     receiver: 'Received this invoice? Send the errors to the sender: they have to fix them in their software and send a new file.',
     upsell: 'Need to send e-invoices too? Invoice exports XRechnung for free →',
     notify: 'Get notified when the full KoSIT check arrives',
+    notifyD: 'One email when this viewer can run the official KoSIT check (XML Schema and all rules). Your invoice never leaves this browser: only your email address is sent.',
+    notifyTopic: 'E-Rechnung viewer: when the full KoSIT check is available',
     // facts
     factsHead: 'E-invoices in Germany',
     f1: 'Since 1 January 2025 every business in Germany must be able to receive e-invoices (§ 14 UStG, as changed by the Wachstumschancengesetz).',
@@ -269,6 +271,8 @@
     receiver: 'Haben Sie diese Rechnung erhalten? Schicken Sie die Fehler an den Absender: Er muss sie in seiner Software beheben und eine neue Datei senden.',
     upsell: 'Sie müssen auch E-Rechnungen verschicken? Invoice exportiert XRechnung kostenlos →',
     notify: 'Benachrichtigen, wenn die vollständige KoSIT-Prüfung kommt',
+    notifyD: 'Eine E-Mail, sobald dieser Viewer die offizielle KoSIT-Prüfung (XML-Schema und alle Regeln) kann. Ihre Rechnung verlässt diesen Browser nie: Übertragen wird nur Ihre E-Mail-Adresse.',
+    notifyTopic: 'E-Rechnung-Viewer: wenn die vollständige KoSIT-Prüfung verfügbar ist',
     factsHead: 'E-Rechnung in Deutschland',
     f1: 'Seit 1. Januar 2025 muss jedes Unternehmen in Deutschland E-Rechnungen empfangen können (§ 14 UStG, geändert durch das Wachstumschancengesetz).',
     f2: 'Das Versenden wird ab 1. Januar 2027 Pflicht für Unternehmen mit mehr als 800.000 Euro Vorjahresumsatz und ab 1. Januar 2028 für alle.',
