@@ -4,6 +4,8 @@ Since 1 January 2025 every business in Germany has to accept e-invoices, but an 
 
 Use it free at **https://hmsk.life/tools/e-rechnung/** (no signup, nothing is uploaded).
 
+[![E-Rechnung viewer and checker: screenshot](https://hmsk.life/assets/images/tools/e-rechnung.png)](https://hmsk.life/tools/e-rechnung/)
+
 ## What it does
 
 - Opens XRechnung in both syntaxes (UN/CEFACT CII and UBL 2.1 Invoice / CreditNote) and ZUGFeRD / Factur-X PDFs (finds the embedded XML: FlateDecode streams, object streams, uncompressed fallback).
